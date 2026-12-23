@@ -1,26 +1,25 @@
 [Unit]
-Description=Hoa Đà Nẵng — Nuxt SSR (fe/)
-Documentation=https://shophoadanang.com
+Description=Quà Tết Đà Nẵng — Nuxt SSR (fe/)
+Documentation=https://gift.danang.vn
 After=network.target
 
 [Service]
 Type=simple
 User=www-data
 Group=www-data
-WorkingDirectory=/var/www/florist/fe
+WorkingDirectory=/var/www/gift/fe
 
 # Cổng/Host: chỉ bind localhost, host Nginx proxy vào
 Environment=NODE_ENV=production
 Environment=HOST=127.0.0.1
-Environment=PORT=3100
+Environment=PORT=3300
 # Biến công khai (override runtimeConfig.public). Có thể để trong .env.production thay vì ở đây.
-Environment=NUXT_PUBLIC_API_BASE=https://api.shophoadanang.com/api/v1
-Environment=NUXT_PUBLIC_SITE_URL=https://shophoadanang.com
-Environment=NUXT_PUBLIC_GA_ID=G-P56PHHZ285
+Environment=NUXT_PUBLIC_API_BASE=https://api.gift.danang.vn/api/v1
+Environment=NUXT_PUBLIC_SITE_URL=https://gift.danang.vn
 # Nạp thêm/ghi đè từ file nếu có (dấu "-" = không bắt buộc tồn tại)
-EnvironmentFile=-/var/www/florist/fe/.env.production
+EnvironmentFile=-/var/www/gift/fe/.env.production
 
-ExecStart=/usr/bin/node /var/www/florist/fe/.output/server/index.mjs
+ExecStart=/usr/bin/node /var/www/gift/fe/.output/server/index.mjs
 
 Restart=always
 RestartSec=3
@@ -28,10 +27,10 @@ RestartSec=3
 TimeoutStopSec=20
 KillSignal=SIGINT
 
-# Log ra journald (xem bằng: journalctl -u florist-nuxt -f)
+# Log ra journald (xem bằng: journalctl -u gift-nuxt -f)
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=florist-nuxt
+SyslogIdentifier=gift-nuxt
 
 # Cứng hoá nhẹ
 NoNewPrivileges=true

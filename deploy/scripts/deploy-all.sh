@@ -1,7 +1,7 @@
 #!/bin/bash
 # Deploy toàn bộ (API + Frontend + Admin) trong 1 lệnh.
-# Chạy trên VPS: bash /var/www/florist/api/deploy/scripts/deploy-all.sh
-# Hoặc từ local:  ssh root@shophoadanang.com "/var/www/florist/api/deploy/scripts/deploy-all.sh"
+# Chạy trên VPS: bash /var/www/gift/api/deploy/scripts/deploy-all.sh
+# Hoặc từ local:  ssh root@gift.danang.vn "/var/www/gift/api/deploy/scripts/deploy-all.sh"
 
 set -e
 
@@ -17,4 +17,4 @@ echo "==================== BUILD ADMIN ===================="
 bash "$SCRIPT_DIR/build-admin.sh"
 
 echo ""
-echo "✅ Deploy hoàn tất — https://shophoadanang.com | https://admin.shophoadanang.com"
+echo "✅ Deploy hoàn tất — https://gift.danang.vn | https://admin.gift.danang.vn"

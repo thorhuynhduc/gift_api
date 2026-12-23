@@ -1,6 +1,6 @@
 #!/bin/bash
 # Cài 3 SSL nginx configs vào host Nginx (chạy SAU khi đã có SSL cert).
-# Chạy: bash /var/www/florist/api/deploy/nginx/install-configs.sh
+# Chạy: bash /var/www/gift/api/deploy/nginx/install-configs.sh
 
 set -e
 
@@ -9,13 +9,13 @@ AVAILABLE="/etc/nginx/sites-available"
 ENABLED="/etc/nginx/sites-enabled"
 
 CONFIGS=(
-  "shophoadanang.com.conf"
-  "api.shophoadanang.com.conf"
-  "admin.shophoadanang.com.conf"
+  "gift.danang.vn.conf"
+  "api.gift.danang.vn.conf"
+  "admin.gift.danang.vn.conf"
 )
 
 echo "[nginx] Gỡ HTTP-only config tạm (nếu còn)..."
-rm -f "$ENABLED/init-http.conf" "$AVAILABLE/init-http.conf"
+rm -f "$ENABLED/gift-init-http.conf" "$AVAILABLE/gift-init-http.conf"
 
 for conf in "${CONFIGS[@]}"; do
   echo "[nginx] Cài $conf..."

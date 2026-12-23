@@ -1,6 +1,6 @@
 #!/bin/bash
 # Gia hạn SSL — chạy bởi cron, Nginx phải đang chạy
-# Cron: 0 3 1 */2 * /var/www/florist/api/deploy/certbot/renew.sh >> /var/log/certbot-renew.log 2>&1
+# Cron: 0 3 1 */2 * /var/www/gift/api/deploy/certbot/renew.sh >> /var/log/certbot-renew.log 2>&1
 
 set -e
 

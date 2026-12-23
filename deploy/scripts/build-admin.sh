@@ -1,8 +1,8 @@
 #!/bin/bash
 # Build Admin Panel trên server — KHÔNG gián đoạn khi deploy
-# Chạy: bash /var/www/florist/api/deploy/scripts/build-admin.sh
+# Chạy: bash /var/www/gift/api/deploy/scripts/build-admin.sh
 #
-# Nginx serve /var/www/florist/admin/dist. Trước đây `vite build` xoá dist rồi
+# Nginx serve /var/www/gift/admin/dist. Trước đây `vite build` xoá dist rồi
 # mới ghi lại → admin trắng/lỗi khoảng 1 phút mỗi lần deploy. Giờ:
 #   1. Build ra admin/releases/<thời điểm>/ — trong lúc đó dist vẫn là bản cũ.
 #   2. Build lỗi / thiếu index.html → dừng, dist giữ nguyên bản cũ.
@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-REPO_DIR="/var/www/florist"
+REPO_DIR="/var/www/gift"
 ADMIN_DIR="$REPO_DIR/admin"
 RELEASES="$ADMIN_DIR/releases"
 KEEP_RELEASES=3
