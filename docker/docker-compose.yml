@@ -44,7 +44,6 @@ services:
             MYSQL_USER: gif
             MYSQL_PASSWORD: ${MYSQL_PASSWORD}
             MYSQL_ALLOW_EMPTY_PASSWORD: "no"
-            MYSQL_RANDOM_ROOT_PASSWORD: "false"
             MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
         networks:
             - gif
