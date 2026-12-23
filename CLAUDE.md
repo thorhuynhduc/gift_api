@@ -137,5 +137,6 @@ Lệnh tự viết: `products:{from-images,export-seed,import-seed,apply-analysi
 
 ## Deploy
 
-Push `main` → Actions chạy `deploy_script.sh` (pull, docker build, composer, migrate --force, optimize, storage:link) + `deploy_supervisor_script.sh` (restart queue).
-Prod: Docker Compose project `florist`, app :9070, MySQL :33306.
+Dự án này (Quà Tết, gift.danang.vn) deploy tay lên VPS Hostinger dùng chung (`ssh server`, code ở `/var/www/gift`), chưa có GitHub Actions.
+Push `main` rồi chạy `bash /var/www/gift/api/deploy/scripts/deploy-all.sh` trên VPS. Hướng dẫn + cổng riêng (3300/9100/53306): `deploy/deploy-production.md`.
+Prod: Docker Compose project `gif`, app :9100, MySQL :53306 (container `gif_sql`). Đẩy dữ liệu local lên: `deploy/scripts/push-data.sh`.

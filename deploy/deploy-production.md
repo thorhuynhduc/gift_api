@@ -75,11 +75,10 @@ systemctl daemon-reload && systemctl enable gift-nuxt
 bash /var/www/gift/api/deploy/scripts/build-fe-nuxt.sh
 bash /var/www/gift/api/deploy/scripts/build-admin.sh
 
-# 7. Cron: scheduler Laravel + gia hạn SSL
-(crontab -l 2>/dev/null; echo '0 3 1 */2 * /var/www/gift/api/deploy/certbot/renew.sh >> /var/log/certbot-renew.log 2>&1') | crontab -
 ```
 
-Queue worker + scheduler chạy sẵn trong container (supervisor), không cần cron riêng cho scheduler.
+Queue worker + scheduler chạy sẵn trong container (runit), không cần cron riêng.
+Gia hạn SSL: cron của các dự án khác trên server đã chạy `certbot renew` cho MỌI cert trong `/etc/letsencrypt`, gồm cả `gift.danang.vn`. Nếu server chỉ còn dự án này thì thêm cron gọi `certbot/renew.sh`.
 
 ## 2. Deploy các lần sau
 
