@@ -1,0 +1,16 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use Core\Services\BaseJob;
+
+class $CLASS_NAME$ extends BaseJob
+{
+    /**
+     * @return
+     */
+    public function handle()
+    {
+        //
+    }
+}

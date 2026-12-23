@@ -1,0 +1,6 @@
+#!/bin/sh -e
+
+# pipe stderr to stdout and run laravel queue worker
+exec 2>&1
+cd /var/www/html/api
+exec php artisan queue:work --sleep=3 --tries=2 --max-time=3600 --timeout=300

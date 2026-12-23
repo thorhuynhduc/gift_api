@@ -1,0 +1,13 @@
+<?php
+
+namespace $NAMESPACE$;
+
+use Core\Services\BaseFeatures;
+
+class $CLASS_NAME$ extends BaseFeatures
+{
+    public function handle($REQUEST_NAME$ $request): array
+    {
+        return $request->all();
+    }
+}
